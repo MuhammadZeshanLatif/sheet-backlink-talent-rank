@@ -61,9 +61,15 @@ a { color: #1155cc; text-decoration: underline; }
   margin-top: 3px;
 }
 .save-indicator {
-  margin-left: auto;
   font-size: 13px;
   color: #64748b;
+}
+.status-strip {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 .status-select {
   width: 100%;
@@ -119,26 +125,223 @@ tr.row-live td {
 tr.row-pending td {
   background: #fffaf0;
 }
+
+/* ---------- Copy button inside every comment cell ---------- */
+td.comment-cell {
+  position: relative;
+  padding-right: 52px;
+}
+.copy-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #334155;
+  background: #eef2f7;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+td.comment-cell:hover .copy-btn,
+.copy-btn:focus {
+  opacity: 1;
+}
+.copy-btn:hover { background: #dbe6f5; }
+.copy-btn.copied {
+  opacity: 1;
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+.copy-btn.failed {
+  opacity: 1;
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+/* ---------- Identity + sync controls ---------- */
+.name-input {
+  padding: 8px 10px;
+  min-width: 150px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+}
+.sync-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #dbe3ec;
+  white-space: nowrap;
+}
+.sync-pill.sync-ok {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #6ee7b7;
+}
+.sync-pill.sync-busy {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+.sync-pill.sync-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+.sheet-btn { background: #0f766e; color: white; }
+.ghost-btn {
+  background: white;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+
+/* ---------- Database sheet panel ---------- */
+.sheet-panel {
+  margin: 0 0 20px;
+  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+}
+.sheet-panel[hidden] { display: none; }
+.sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.sheet-title {
+  font-size: 15px;
+  margin: 0;
+  color: #0f172a;
+}
+.sheet-sub {
+  font-weight: 400;
+  font-size: 12px;
+  color: #64748b;
+  margin-left: 6px;
+}
+.sheet-search {
+  padding: 8px 10px;
+  min-width: 220px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+}
+.sheet-filters { display: flex; gap: 6px; }
+.filter-btn {
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #475569;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.filter-btn.is-active {
+  background: #1e3a5f;
+  border-color: #1e3a5f;
+  color: white;
+}
+.sheet-scroll {
+  max-height: 420px;
+  overflow: auto;
+  background: white;
+  border: 1px solid #dbe3ec;
+  border-radius: 10px;
+}
+.sheet-table { table-layout: auto; }
+.sheet-table th,
+.sheet-table td {
+  width: auto !important;
+  padding: 7px 10px;
+  font-size: 13px;
+  text-align: left;
+  vertical-align: middle;
+}
+.sheet-table th { background: #334155; }
+.sheet-table td.cell-url { max-width: 340px; word-break: break-all; }
+.pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pill-initial { background: #f1f5f9; color: #475569; }
+.pill-pending { background: #fff7ed; color: #c2410c; }
+.pill-live { background: #ecfdf5; color: #047857; }
+.sheet-empty {
+  padding: 18px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
 @media (max-width: 900px) {
-  .save-indicator {
+  .status-strip {
     width: 100%;
     margin-left: 0;
   }
+  .sheet-search { min-width: 0; flex: 1; }
 }
 </style>
 </head>
 <body>
 <h1>TalentRank Comments Status Tracker</h1>
-<p class="note">Use the dropdown in each row to mark the comment as Initial, Pending, or Live. Your selections are saved automatically in this browser.</p>
+<p class="note">Hover any comment and hit <strong>Copy</strong> to put it on your clipboard. Use the dropdown in each row to mark it Initial, Pending, or Live &mdash; once the Google Sheet is connected, every teammate sees the same status.</p>
 
 <div class="toolbar">
 <div class="summary-card">Initial<strong id="countInitial">0</strong></div>
 <div class="summary-card">Pending<strong id="countPending">0</strong></div>
 <div class="summary-card">Live<strong id="countLive">0</strong></div>
+<input class="name-input" id="userNameInput" placeholder="Your name" type="text"/>
+<button class="action-btn sheet-btn" id="toggleSheetBtn" type="button">Database Sheet</button>
 <button class="action-btn export-btn" id="exportStatusBtn" type="button">Export Status</button>
+<button class="action-btn ghost-btn" id="connectSheetBtn" type="button">Connect Sheet</button>
 <button class="action-btn reset-btn" id="resetStatusBtn" type="button">Reset All</button>
+<div class="status-strip">
+<div class="sync-pill" id="syncPill">Local only</div>
 <div class="save-indicator" id="saveIndicator">Saved automatically</div>
 </div>
+</div>
+
+<section class="sheet-panel" hidden="" id="sheetPanel">
+<div class="sheet-head">
+<h2 class="sheet-title">Status Database <span class="sheet-sub" id="sheetSub"></span></h2>
+<input class="sheet-search" id="sheetSearch" placeholder="Search website or keyword" type="search"/>
+<div class="sheet-filters" id="sheetFilters">
+<button class="filter-btn is-active" data-filter="all" type="button">All</button>
+<button class="filter-btn" data-filter="initial" type="button">Initial</button>
+<button class="filter-btn" data-filter="pending" type="button">Pending</button>
+<button class="filter-btn" data-filter="live" type="button">Live</button>
+</div>
+<button class="action-btn ghost-btn" id="syncNowBtn" type="button">Sync now</button>
+<button class="action-btn export-btn" id="exportCsvBtn" type="button">Export CSV</button>
+</div>
+<div class="sheet-scroll">
+<table class="sheet-table">
+<thead>
+<tr><th>No.</th><th>Website</th><th>Keyword</th><th>Status</th><th>Updated by</th><th>Updated at</th></tr>
+</thead>
+<tbody id="sheetBody"></tbody>
+</table>
+</div>
+</section>
 <table>
 <thead>
 <tr>
@@ -155,111 +358,522 @@ tr.row-pending td {
 </table>
 <script>
 (function () {
+  'use strict';
+
+  /* =====================================================================
+     SHARED DATABASE (Google Sheet)
+     Paste the deployed Apps Script Web App URL (ends with /exec) below so
+     every teammate opening this page reads and writes the same sheet.
+     Setup steps: see SETUP.md and google-apps-script.gs in this folder.
+     Leave it empty to work offline (browser-only storage).
+     ===================================================================== */
+  const SHEET_API_URL = '';
+
   const STORAGE_KEY = 'talentrank-comment-status-v1';
-  const selects = Array.from(document.querySelectorAll('.status-select'));
+  const META_KEY = 'talentrank-comment-meta-v1';
+  const QUEUE_KEY = 'talentrank-comment-queue-v1';
+  const API_KEY = 'talentrank-sheet-api-url';
+  const NAME_KEY = 'talentrank-user-name';
+  const POLL_MS = 15000;
+
   const saveIndicator = document.getElementById('saveIndicator');
+  const syncPill = document.getElementById('syncPill');
+  const nameInput = document.getElementById('userNameInput');
   const countInitial = document.getElementById('countInitial');
   const countPending = document.getElementById('countPending');
   const countLive = document.getElementById('countLive');
+  const sheetPanel = document.getElementById('sheetPanel');
+  const sheetBody = document.getElementById('sheetBody');
+  const sheetSub = document.getElementById('sheetSub');
+  const sheetSearch = document.getElementById('sheetSearch');
 
-  function loadStatuses() {
+  const rows = Array.from(document.querySelectorAll('tbody .status-select')).map((select) => {
+    const tr = select.closest('tr');
+    const cells = tr.querySelectorAll('td');
+    return {
+      id: select.dataset.rowId,
+      no: (cells[0].textContent || '').trim(),
+      website: (cells[1].textContent || '').trim(),
+      keyword: (cells[4].textContent || '').trim(),
+      commentCell: cells[2],
+      select: select,
+      tr: tr
+    };
+  });
+  const rowById = {};
+  rows.forEach((row) => { rowById[row.id] = row; });
+
+  let statuses = readJSON(STORAGE_KEY, {});
+  let meta = readJSON(META_KEY, {});
+  let queue = readJSON(QUEUE_KEY, []);
+  let sheetFilter = 'all';
+  let polling = null;
+
+  /* ---------------------------------------------------------------- utils */
+
+  function readJSON(key, fallback) {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
     } catch (error) {
-      console.warn('Could not read saved statuses:', error);
-      return {};
+      console.warn('Could not read ' + key + ':', error);
+      return fallback;
     }
   }
 
-  function saveStatuses(statuses) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(statuses));
-    const now = new Date();
-    saveIndicator.textContent = 'Saved ' + now.toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit'
+  function writeJSON(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      console.warn('Could not save ' + key + ':', error);
+    }
+  }
+
+  function statusOf(id) {
+    return statuses[id] || 'initial';
+  }
+
+  function apiUrl() {
+    return SHEET_API_URL || localStorage.getItem(API_KEY) || '';
+  }
+
+  function userName() {
+    return (nameInput.value || '').trim() || 'Anonymous';
+  }
+
+  function formatTime(iso) {
+    if (!iso) return '';
+    const date = new Date(iso);
+    if (isNaN(date.getTime())) return String(iso);
+    return date.toLocaleString([], {
+      month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
     });
   }
 
-  function applyVisualState(select) {
-    select.classList.remove('status-initial', 'status-pending', 'status-live');
-    select.classList.add('status-' + select.value);
+  function setSync(text, state) {
+    syncPill.textContent = text;
+    syncPill.className = 'sync-pill' + (state ? ' sync-' + state : '');
+  }
 
-    const row = select.closest('tr');
-    row.classList.remove('row-pending', 'row-live');
-    if (select.value === 'pending') row.classList.add('row-pending');
-    if (select.value === 'live') row.classList.add('row-live');
+  function markSaved() {
+    saveIndicator.textContent = 'Saved ' + new Date().toLocaleTimeString([], {
+      hour: '2-digit', minute: '2-digit'
+    });
+  }
+
+  /* -------------------------------------------------- copy button per comment */
+
+  function stripButtons(cell) {
+    const clone = cell.cloneNode(true);
+    Array.from(clone.querySelectorAll('.copy-btn')).forEach((btn) => btn.remove());
+    return clone;
+  }
+
+  function commentAsText(cell) {
+    const clone = stripButtons(cell);
+    Array.from(clone.querySelectorAll('br')).forEach((br) => {
+      br.parentNode.replaceChild(document.createTextNode('\n'), br);
+    });
+    return (clone.textContent || '').replace(/[ \t]+\n/g, '\n').trim();
+  }
+
+  function legacyCopy(text) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (error) {
+      ok = false;
+    }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  async function copyComment(cell) {
+    const html = stripButtons(cell).innerHTML.trim();
+    const text = commentAsText(cell);
+
+    if (navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' })
+        })]);
+        return true;
+      } catch (error) { /* fall through */ }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (error) { /* fall through */ }
+    }
+    return legacyCopy(text);
+  }
+
+  function flashButton(btn, ok) {
+    btn.classList.remove('copied', 'failed');
+    btn.classList.add(ok ? 'copied' : 'failed');
+    btn.textContent = ok ? 'Copied' : 'Failed';
+    window.setTimeout(() => {
+      btn.classList.remove('copied', 'failed');
+      btn.textContent = 'Copy';
+    }, 1600);
+  }
+
+  function addCopyButtons() {
+    rows.forEach((row) => {
+      row.commentCell.classList.add('comment-cell');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = 'Copy';
+      btn.title = 'Copy comment ' + row.no + ' to clipboard';
+      btn.setAttribute('aria-label', 'Copy comment ' + row.no);
+      btn.addEventListener('click', async () => {
+        const ok = await copyComment(row.commentCell);
+        flashButton(btn, ok);
+      });
+      row.commentCell.appendChild(btn);
+    });
+  }
+
+  /* ------------------------------------------------------------ rendering */
+
+  function applyRow(row) {
+    const value = statusOf(row.id);
+    row.select.value = value;
+    row.select.classList.remove('status-initial', 'status-pending', 'status-live');
+    row.select.classList.add('status-' + value);
+    row.tr.classList.remove('row-pending', 'row-live');
+    if (value === 'pending') row.tr.classList.add('row-pending');
+    if (value === 'live') row.tr.classList.add('row-live');
   }
 
   function updateCounts() {
     const counts = { initial: 0, pending: 0, live: 0 };
-    selects.forEach((select) => {
-      counts[select.value] = (counts[select.value] || 0) + 1;
-    });
-
+    rows.forEach((row) => { counts[statusOf(row.id)] += 1; });
     countInitial.textContent = counts.initial;
     countPending.textContent = counts.pending;
     countLive.textContent = counts.live;
   }
 
-  function initialize() {
-    const statuses = loadStatuses();
-
-    selects.forEach((select) => {
-      const rowId = select.dataset.rowId;
-      if (statuses[rowId]) {
-        select.value = statuses[rowId];
-      }
-      applyVisualState(select);
-
-      select.addEventListener('change', () => {
-        const latest = loadStatuses();
-        latest[rowId] = select.value;
-        saveStatuses(latest);
-        applyVisualState(select);
-        updateCounts();
-      });
+  function renderSheet() {
+    const term = (sheetSearch.value || '').trim().toLowerCase();
+    const visible = rows.filter((row) => {
+      if (sheetFilter !== 'all' && statusOf(row.id) !== sheetFilter) return false;
+      if (!term) return true;
+      return (row.website + ' ' + row.keyword).toLowerCase().indexOf(term) !== -1;
     });
 
-    updateCounts();
+    sheetBody.innerHTML = '';
+    if (!visible.length) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 6;
+      td.className = 'sheet-empty';
+      td.textContent = 'No rows match this filter.';
+      tr.appendChild(td);
+      sheetBody.appendChild(tr);
+    } else {
+      visible.forEach((row) => {
+        const info = meta[row.id] || {};
+        const value = statusOf(row.id);
+        const tr = document.createElement('tr');
+
+        const noCell = document.createElement('td');
+        noCell.textContent = row.no;
+
+        const siteCell = document.createElement('td');
+        siteCell.className = 'cell-url';
+        const link = document.createElement('a');
+        link.href = row.website;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = row.website;
+        siteCell.appendChild(link);
+
+        const keywordCell = document.createElement('td');
+        keywordCell.textContent = row.keyword;
+
+        const statusCell = document.createElement('td');
+        const pill = document.createElement('span');
+        pill.className = 'pill pill-' + value;
+        pill.textContent = value.charAt(0).toUpperCase() + value.slice(1);
+        statusCell.appendChild(pill);
+
+        const byCell = document.createElement('td');
+        byCell.textContent = info.updatedBy || '';
+
+        const atCell = document.createElement('td');
+        atCell.textContent = formatTime(info.updatedAt);
+
+        [noCell, siteCell, keywordCell, statusCell, byCell, atCell]
+          .forEach((cell) => tr.appendChild(cell));
+        sheetBody.appendChild(tr);
+      });
+    }
+
+    sheetSub.textContent = visible.length + ' of ' + rows.length + ' rows' +
+      (apiUrl() ? ' • synced with Google Sheet' : ' • this browser only');
   }
 
-  document.getElementById('resetStatusBtn').addEventListener('click', () => {
-    const confirmed = window.confirm('Reset every row back to Initial?');
-    if (!confirmed) return;
-
-    localStorage.removeItem(STORAGE_KEY);
-    selects.forEach((select) => {
-      select.value = 'initial';
-      applyVisualState(select);
-    });
+  function renderAll() {
+    rows.forEach(applyRow);
     updateCounts();
-    saveIndicator.textContent = 'All statuses reset';
-  });
+    renderSheet();
+  }
 
-  document.getElementById('exportStatusBtn').addEventListener('click', () => {
-    const data = selects.map((select) => {
-      const row = select.closest('tr');
-      const cells = row.querySelectorAll('td');
-      return {
-        number: cells[0].innerText.trim(),
-        website: cells[1].innerText.trim(),
-        status: select.value,
-        keyword: cells[4].innerText.trim()
-      };
+  /* --------------------------------------------------------------- syncing */
+
+  function enqueue(id) {
+    if (queue.indexOf(id) === -1) queue.push(id);
+    writeJSON(QUEUE_KEY, queue);
+  }
+
+  function payloadFor(id) {
+    const row = rowById[id];
+    const info = meta[id] || {};
+    return {
+      rowId: id,
+      no: row ? row.no : '',
+      website: row ? row.website : '',
+      keyword: row ? row.keyword : '',
+      status: statusOf(id),
+      updatedBy: info.updatedBy || userName(),
+      updatedAt: info.updatedAt || new Date().toISOString()
+    };
+  }
+
+  async function callApi(options) {
+    const url = apiUrl();
+    if (!url) throw new Error('No sheet connected');
+    const response = await fetch(url, options);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    if (!data || data.ok !== true) throw new Error((data && data.error) || 'Sheet rejected the request');
+    return data;
+  }
+
+  async function pushQueue() {
+    if (!apiUrl() || !queue.length) return;
+    const sending = queue.slice();
+    const items = sending.map(payloadFor);
+    await callApi({
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'save', items: items })
+    });
+    queue = queue.filter((id) => sending.indexOf(id) === -1);
+    writeJSON(QUEUE_KEY, queue);
+  }
+
+  async function pullSheet() {
+    if (!apiUrl()) return;
+    const data = await callApi({ method: 'GET' });
+    const remoteIds = {};
+    let changed = false;
+
+    (data.rows || []).forEach((remote) => {
+      const id = remote.rowId;
+      if (!id || !rowById[id]) return;
+      remoteIds[id] = true;
+      if (queue.indexOf(id) !== -1) return; // local edit not pushed yet wins
+      const status = remote.status || 'initial';
+      const info = meta[id] || {};
+      if (statusOf(id) !== status || info.updatedBy !== remote.updatedBy || info.updatedAt !== remote.updatedAt) {
+        statuses[id] = status;
+        meta[id] = { updatedBy: remote.updatedBy || '', updatedAt: remote.updatedAt || '' };
+        changed = true;
+      }
     });
 
-    const blob = new Blob([JSON.stringify(data, null, 2)], {
-      type: 'application/json'
+    // Statuses set before the sheet was connected get pushed up once.
+    rows.forEach((row) => {
+      if (!remoteIds[row.id] && statusOf(row.id) !== 'initial') enqueue(row.id);
     });
+
+    if (changed) {
+      writeJSON(STORAGE_KEY, statuses);
+      writeJSON(META_KEY, meta);
+      renderAll();
+    }
+  }
+
+  async function sync(showBusy) {
+    if (!apiUrl()) {
+      setSync('Local only', '');
+      return;
+    }
+    if (showBusy) setSync('Syncing…', 'busy');
+    try {
+      await pushQueue();
+      await pullSheet();
+      setSync('Sheet connected', 'ok');
+    } catch (error) {
+      console.warn('Sync failed:', error);
+      setSync(queue.length ? queue.length + ' change(s) waiting' : 'Sheet offline', 'error');
+    }
+  }
+
+  function startPolling() {
+    if (polling) window.clearInterval(polling);
+    if (!apiUrl()) return;
+    polling = window.setInterval(() => {
+      if (!document.hidden) sync(false);
+    }, POLL_MS);
+  }
+
+  /* ---------------------------------------------------------------- events */
+
+  function onStatusChange(row) {
+    statuses[row.id] = row.select.value;
+    meta[row.id] = { updatedBy: userName(), updatedAt: new Date().toISOString() };
+    writeJSON(STORAGE_KEY, statuses);
+    writeJSON(META_KEY, meta);
+    markSaved();
+    applyRow(row);
+    updateCounts();
+    renderSheet();
+    enqueue(row.id);
+    sync(true);
+  }
+
+  function downloadFile(content, type, filename) {
+    const blob = new Blob([content], { type: type });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'talentrank-comment-status.json';
+    link.download = filename;
     link.click();
     URL.revokeObjectURL(url);
+  }
+
+  function toCsv() {
+    const escape = (value) => '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
+    const lines = [['No', 'Website', 'Keyword', 'Status', 'Updated By', 'Updated At'].map(escape).join(',')];
+    rows.forEach((row) => {
+      const info = meta[row.id] || {};
+      lines.push([
+        row.no, row.website, row.keyword, statusOf(row.id), info.updatedBy || '', info.updatedAt || ''
+      ].map(escape).join(','));
+    });
+    return lines.join('\r\n');
+  }
+
+  document.getElementById('toggleSheetBtn').addEventListener('click', () => {
+    sheetPanel.hidden = !sheetPanel.hidden;
+    if (!sheetPanel.hidden) {
+      renderSheet();
+      if (sheetPanel.scrollIntoView) {
+        sheetPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
   });
 
-  initialize();
+  document.getElementById('sheetFilters').addEventListener('click', (event) => {
+    const btn = event.target.closest('.filter-btn');
+    if (!btn) return;
+    sheetFilter = btn.dataset.filter;
+    Array.from(document.querySelectorAll('.filter-btn')).forEach((other) => {
+      other.classList.toggle('is-active', other === btn);
+    });
+    renderSheet();
+  });
+
+  sheetSearch.addEventListener('input', renderSheet);
+
+  document.getElementById('syncNowBtn').addEventListener('click', () => sync(true));
+
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    downloadFile(toCsv(), 'text/csv;charset=utf-8', 'talentrank-comment-status.csv');
+  });
+
+  document.getElementById('exportStatusBtn').addEventListener('click', () => {
+    const data = rows.map((row) => {
+      const info = meta[row.id] || {};
+      return {
+        number: row.no,
+        website: row.website,
+        keyword: row.keyword,
+        status: statusOf(row.id),
+        updatedBy: info.updatedBy || '',
+        updatedAt: info.updatedAt || ''
+      };
+    });
+    downloadFile(JSON.stringify(data, null, 2), 'application/json', 'talentrank-comment-status.json');
+  });
+
+  document.getElementById('connectSheetBtn').addEventListener('click', () => {
+    if (SHEET_API_URL) {
+      window.alert('This page is already wired to a Google Sheet in its code (SHEET_API_URL).');
+      return;
+    }
+    const current = localStorage.getItem(API_KEY) || '';
+    const value = window.prompt(
+      'Paste the Google Apps Script Web App URL (ends with /exec).\nLeave empty to disconnect.',
+      current
+    );
+    if (value === null) return;
+    const trimmed = value.trim();
+    if (!trimmed) {
+      localStorage.removeItem(API_KEY);
+      setSync('Local only', '');
+      renderSheet();
+      startPolling();
+      return;
+    }
+    if (trimmed.indexOf('/exec') === -1) {
+      window.alert('That does not look like a deployed Web App URL. It should end with /exec.');
+      return;
+    }
+    localStorage.setItem(API_KEY, trimmed);
+    startPolling();
+    sync(true);
+    renderSheet();
+  });
+
+  document.getElementById('resetStatusBtn').addEventListener('click', () => {
+    if (!window.confirm('Reset every row back to Initial? This also updates the shared sheet.')) return;
+    const stamp = new Date().toISOString();
+    rows.forEach((row) => {
+      statuses[row.id] = 'initial';
+      meta[row.id] = { updatedBy: userName(), updatedAt: stamp };
+      enqueue(row.id);
+    });
+    writeJSON(STORAGE_KEY, statuses);
+    writeJSON(META_KEY, meta);
+    renderAll();
+    saveIndicator.textContent = 'All statuses reset';
+    sync(true);
+  });
+
+  nameInput.addEventListener('change', () => {
+    localStorage.setItem(NAME_KEY, userName());
+  });
+
+  window.addEventListener('online', () => sync(true));
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) sync(false);
+  });
+
+  /* ------------------------------------------------------------ bootstrap */
+
+  addCopyButtons();
+  nameInput.value = localStorage.getItem(NAME_KEY) || '';
+  rows.forEach((row) => {
+    row.select.addEventListener('change', () => onStatusChange(row));
+  });
+  renderAll();
+  setSync(apiUrl() ? 'Connecting…' : 'Local only', apiUrl() ? 'busy' : '');
+  sync(false);
+  startPolling();
 })();
 </script></body>
 </html>
